@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Sands Beach Resort | Tropical Escape</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+
+        .hidden-section { display: none; }
+        .modal { transition: opacity 0.25s ease; display: none; }
+        .modal.active { display: flex; }
+        
+        .star-rating { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold text-teal-700 tracking-tighter cursor-pointer" onclick="goHome()">AZURE SANDS</div>
+        <div class="hidden md:flex space-x-6 text-sm font-semibold uppercase tracking-wider">
+            <a href="#rooms" onclick="goHome()" class="hover:text-teal-600">Rooms</a>
+            <a href="#amenities" onclick="goHome()" class="hover:text-teal-600">Amenities</a>
+            <a href="#reviews" onclick="goHome()" class="hover:text-teal-600">Reviews</a>
+        </div>
+        <button onclick="toggleModal()" class="bg-teal-600 text-white px-6 py-2 rounded-full hover:bg-teal-700 transition font-semibold">Book Now</button>
+    </nav>
+
+    <!-- MAIN PAGE CONTENT -->
+    <main id="main-page">
+        <!-- Hero Section -->
+        <section class="hero-bg h-[80vh] flex items-center justify-center text-center text-white px-4">
+            <div>
+                <span class="uppercase tracking-[0.3em] text-sm mb-4 block">Welcome to Paradise</span>
+                <h1 class="text-5xl md:text-7xl mb-4">Your Dream Island Getaway</h1>
+                <p class="text-xl mb-8 max-w-2xl mx-auto font-light text-gray-100">Experience the finest beachfront cottages in the heart of the Philippines.</p>
+                <a href="#rooms" class="bg-white text-teal-900 px-8 py-3 rounded-full font-bold hover:bg-teal-50 transition">Explore Rooms</a>
+            </div>
+        </section>
+
+        <!-- Room Gallery Section -->
+        <section id="rooms" class="py-20 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-2">Our Tropical Cottages</h2>
+                <p class="text-gray-500">Luxury living starting at ₱4,500</p>
+                <div class="w-24 h-1 bg-teal-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Room Card 1 -->
+                <div onclick="showTour('honeymoon')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase text-teal-700">Beachfront</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Executive Beachfront</h3>
+                        <p class="text-teal-600 font-bold text-xl mb-4">₱12,500 <span class="text-gray-400 text-sm font-normal">/ night</span></p>
+                        <span class="text-sm text-teal-700 font-bold uppercase tracking-widest group-hover:underline">View Room Tour →</span>
+                    </div>
+                </div>
+
+                <!-- Room Card 2 -->
+                <div onclick="showTour('family')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase text-teal-700">Garden View</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Family Garden Villa</h3>
+                        <p class="text-teal-600 font-bold text-xl mb-4">₱8,500 <span class="text-gray-400 text-sm font-normal">/ night</span></p>
+                        <span class="text-sm text-teal-700 font-bold uppercase tracking-widest group-hover:underline">View Room Tour →</span>
+                    </div>
+                </div>
+
+                <!-- Room Card 3 -->
+                <div onclick="showTour('standard')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase text-teal-700">Cozy</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Standard Cottage</h3>
+                        <p class="text-teal-600 font-bold text-xl mb-4">₱4,500 <span class="text-gray-400 text-sm font-normal">/ night</span></p>
+                        <span class="text-sm text-teal-700 font-bold uppercase tracking-widest group-hover:underline">View Room Tour →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resort Amenities Section -->
+        <section id="amenities" class="py-20 bg-teal-900 text-white px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Resort Amenities</h2>
+                    <p class="text-teal-200">Everything you need for the perfect vacation</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 bg-teal-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-teal-700">
+                            <i class="fa-solid fa-person-swimming text-3xl text-teal-300"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold">Infinity Pool</h4>
+                        <p class="text-sm text-teal-100">Overlooking the ocean horizon.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 bg-teal-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-teal-700">
+                            <i class="fa-solid fa-utensils text-3xl text-teal-300"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold">Seaside Dining</h4>
+                        <p class="text-sm text-teal-100">Fresh seafood caught daily.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 bg-teal-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-teal-700">
+                            <i class="fa-solid fa-wifi text-3xl text-teal-300"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold">Fast Wi-Fi</h4>
+                        <p class="text-sm text-teal-100">Stay connected even in paradise.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 bg-teal-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-teal-700">
+                            <i class="fa-solid fa-motorcycle text-3xl text-teal-300"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold">Island Tours</h4>
+                        <p class="text-sm text-teal-100">Daily boat trips and activities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section id="reviews" class="py-20 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Guest Reviews</h2>
+                <div class="w-24 h-1 bg-teal-500 mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="star-rating mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="italic text-gray-600 mb-6">"The beachfront cottage was spectacular. Waking up to the sound of waves was exactly what I needed. The staff are so friendly!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-teal-100 rounded-full mr-3 flex items-center justify-center text-teal-700 font-bold">M</div>
+                        <div>
+                            <p class="font-bold text-sm">Maria Santos</p>
+                            <p class="text-xs text-gray-400">Visited June 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="star-rating mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="italic text-gray-600 mb-6">"Best family vacation ever! The kids loved the pool and the family villa had so much space. We will definitely come back."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-teal-100 rounded-full mr-3 flex items-center justify-center text-teal-700 font-bold">J</div>
+                        <div>
+                            <p class="font-bold text-sm">John Reyes</p>
+                            <p class="text-xs text-gray-400">Visited Sept 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="star-rating mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="italic text-gray-600 mb-6">"Affordable but luxury vibes. The Standard cottage is very clean and the WiFi was surprisingly fast for a remote island."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-teal-100 rounded-full mr-3 flex items-center justify-center text-teal-700 font-bold">P</div>
+                        <div>
+                            <p class="font-bold text-sm">Paolo Cruz</p>
+                            <p class="text-xs text-gray-400">Visited Dec 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ROOM TOUR DETAIL PAGE -->
+    <section id="tour-page" class="hidden-section pt-28 pb-20 px-6 max-w-6xl mx-auto">
+        <button onclick="goHome()" class="mb-8 text-teal-700 font-bold flex items-center hover:text-teal-500 transition uppercase text-sm tracking-widest">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+        </button>
+
+        <div id="tour-content">
+            <!-- Content Injected by JS -->
+        </div>
+
+        <div class="mt-12 flex flex-col md:flex-row gap-4 justify-center border-t border-gray-200 pt-10">
+            <button onclick="goHome()" class="px-10 py-4 border-2 border-gray-300 rounded-full font-bold hover:bg-gray-100 transition">
+                Return to Gallery
+            </button>
+            <button onclick="toggleModal()" class="px-10 py-4 bg-teal-600 text-white rounded-full font-bold hover:bg-teal-700 shadow-lg shadow-teal-200 transition">
+                Book This Room Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white text-center border-t border-gray-100">
+        <div class="text-2xl font-bold text-teal-700 mb-4">AZURE SANDS</div>
+        <p class="text-gray-500 text-sm">&copy; 2024 Azure Sands Beach Resort. Located at El Nido, Palawan, Philippines.</p>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-10 shadow-2xl relative text-center">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            <h3 class="text-3xl font-bold mb-4">Reserve Now</h3>
+            <p class="text-gray-600 mb-8 leading-relaxed">To check availability and secure your booking, please contact our team directly.</p>
+            <div class="space-y-4">
+                <a href="tel:+639123456789" class="flex items-center justify-center space-x-3 w-full bg-teal-600 text-white py-4 rounded-2xl hover:bg-teal-700 transition">
+                    <i class="fa-solid fa-phone"></i>
+                    <span class="font-bold">Call/Text: 0912 345 6789</span>
+                </a>
+                <a href="#" target="_blank" class="flex items-center justify-center space-x-3 w-full bg-blue-600 text-white py-4 rounded-2xl hover:bg-blue-700 transition">
+                    <i class="fa-brands fa-facebook-messenger text-xl"></i>
+                    <span class="font-bold">Chat with HR on FB</span>
+                </a>
+            </div>
+            <p class="text-[10px] text-gray-400 mt-8 uppercase font-bold tracking-widest">Office Hours: 8:00 AM - 9:00 PM</p>
+        </div>
+    </div>
+
+    <script>
+        const roomData = {
+            honeymoon: {
+                title: "Executive Beachfront Cottage",
+                price: "₱12,500",
+                img: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+                desc: "Our premium beachfront cottage sits just 5 meters from the high-tide line. Built with sustainable native materials and modern luxury interiors.",
+                space: "45 sqm + 15 sqm private deck",
+                inclusions: ["Free Buffet Breakfast", "Private Beach Area", "Complimentary Wine", "Personal Butler Service", "Roundtrip Airport Transfer"]
+            },
+            family: {
+                title: "Family Garden Villa",
+                price: "₱8,500",
+                img: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80",
+                desc: "Spacious and safe, our Family Garden Villa is surrounded by exotic plants and features a large porch perfect for evening card games or relaxation.",
+                space: "65 sqm with 2 separate bedrooms",
+                inclusions: ["Breakfast for 4 persons", "Extra Bed Available", "Pool Access", "Kitchenette with Microwave", "Kid-friendly toiletries"]
+            },
+            standard: {
+                title: "Standard Cozy Cottage",
+                price: "₱4,500",
+                img: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80",
+                desc: "The perfect base for island explorers. Affordable, clean, and charming, offering everything you need for a comfortable stay.",
+                space: "25 sqm with Queen Size Bed",
+                inclusions: ["Free Continental Breakfast", "Hot & Cold Shower", "Air Conditioning", "Unlimited Coffee/Tea", "Beach Towels provided"]
+            }
+        };
+
+        function showTour(roomId) {
+            const room = roomData[roomId];
+            const content = `
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <img src="${room.img}" class="w-full h-[500px] object-cover rounded-3xl shadow-2xl mb-6">
+                    </div>
+                    <div class="space-y-6">
+                        <h2 class="text-5xl font-bold text-gray-900">${room.title}</h2>
+                        <div class="text-3xl font-bold text-teal-700">${room.price} <small class="text-sm text-gray-400 font-normal">/ Night</small></div>
+                        <p class="text-gray-600 text-lg leading-relaxed">${room.desc}</p>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-teal-50">
+                            <h4 class="font-bold text-teal-800 uppercase text-xs tracking-widest mb-4">What's in the space:</h4>
+                            <p class="text-gray-700 mb-4 font-medium"><i class="fa-solid fa-ruler-combined mr-2"></i> ${room.space}</p>
+                            <h4 class="font-bold text-teal-800 uppercase text-xs tracking-widest mb-4 border-t pt-4">Included in your booking:</h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${room.inclusions.map(inc => `<li class="text-gray-600 text-sm flex items-center"><i class="fa-solid fa-circle-check text-teal-500 mr-2"></i> ${inc}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('tour-content').innerHTML = content;
+            document.getElementById('main-page').classList.add('hidden-section');
+            document.getElementById('tour-page').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            document.getElementById('main-page').classList.remove('hidden-section');
+            document.getElementById('tour-page').classList.add('hidden-section');
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.toggle('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) toggleModal();
+        }
+    </script>
+</body>
+</html>
